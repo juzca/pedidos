@@ -1,0 +1,82 @@
+<div class="p-3">
+  <h5 class="mb-4">{{ this.pedidoParaVisualizar!=null ? 'Detalle del Pedido #' + pedidoParaVisualizar.id : 'Nuevo Pedido para:' }}
+    <span class="text-primary">{{ cliente?.nombre }}</span>
+  </h5>
+  
+  <form [formGroup]="pedidoForm" (ngSubmit)="guardarPedido()">
+    
+    <div class="mb-3">
+      <label class="form-label">Fecha del Pedido</label>
+      <input type="date" class="form-control" formControlName="fechaPedido">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Total de la Venta ($)</label>
+      <input type="number" class="form-control" formControlName="total" placeholder="0.00">
+      @if (pedidoForm.get('total')?.invalid && pedidoForm.get('total')?.touched) {
+        <small class="text-danger">El monto debe ser mayor a 0.</small>
+      }
+    </div>
+    <hr>
+    <div class="mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Detalle de Productos</h5>
+    <button type="button" class="btn btn-sm btn-outline-primary" (click)="agregarProducto()">
+      <i class="bi bi-plus-circle me-1"></i> Agregar Ítem
+    </button>
+  </div>
+
+  <div class="row g-2 mb-2 pb-2 border-bottom text-muted small fw-bold text-uppercase bg-light p-2 rounded">
+    <div class="col-md-5 ps-3">Producto</div>
+    <div class="col-md-2 text-center">Cant.</div>
+    <div class="col-md-2 text-end">P. Unit. ($)</div>
+    <div class="col-md-2 text-end">Subtotal ($)</div>
+    <div class="col-md-1"></div> </div>
+    <div formArrayName="detalles">
+        @for (det of detalles.controls; track det; let i = $index) {
+          <div [formGroupName]="i" class="row g-2 mb-2 align-items-center animate__animated animate__fadeIn">
+            <div class="col-md-5">
+              <select class="form-select form-select-sm" formControlName="productoId" (change)="onProductoSeleccionado(i, $event)">
+                <option [ngValue]="null" disabled>Seleccione...</option>
+                @for (p of listaProductosMaestros; track p.id) {
+                  <option [ngValue]="p.id">{{p.nombre}}</option>
+                }
+              </select>
+            </div>
+            <div class="col-md-2">
+              <input type="number" class="form-control form-control-sm text-center" formControlName="cantidad" (input)="calcularSubtotalFila(i, $event)">
+            </div>
+            <div class="col-md-2 text-end">
+              <span class="small">${{ det.get('precio')?.value | number:'1.2-2' }}</span>
+            </div>
+            <div class="col-md-2 text-end fw-bold">
+              <span class="small">${{ det.get('subtotal')?.value | number:'1.2-2' }}</span>
+            </div>
+            @if(this.pedidoParaVisualizar==null){
+              <div class="col-md-1 text-center">
+                <button type="button" class="btn btn-link text-danger p-0" (click)="removerProducto(i)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+  
+  
+
+    <div *ngIf="detalles.length === 0" class="text-center py-4 text-muted border rounded bg-light mt-3">
+        <i class="bi bi-cart-x display-6"></i>
+        <p class="mt-2 mb-0">No hay productos agregados a este pedido.</p>
+    </div>
+</div>
+    <div class="d-grid gap-2">
+      @if(this.pedidoParaVisualizar==null){
+        <button type="submit" class="btn btn-primary" [disabled]="pedidoForm.invalid">
+          Registrar Pedido
+        </button>
+      }
+      <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+    </div>
+  </form>
+</div>

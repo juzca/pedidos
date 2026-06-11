@@ -1,0 +1,50 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-7">
+          <h2 class="text-center mb-4 fw-bold text-primary">Crear Cuenta</h2>
+          <p class="text-center text-muted mb-4">Regístrate para gestionar tus pedidos</p>
+          
+          <form [formGroup]="nuevoUsuarioForm" (ngSubmit)="onSubmit()">
+            
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Correo Electrónico</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+                <input type="email" formControlName="email" class="form-control bg-light border-start-0" placeholder="correo@ejemplo.com">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span>
+                <input type="password" formControlName="passwordHast" class="form-control bg-light border-start-0" placeholder="Tu contraseña">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Edad</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person"></i></span>
+                <input type="number" formControlName="edad" class="form-control bg-light border-start-0" placeholder="Edad">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Asignar Rol</label>
+              <select formControlName="rol" class="form-select">
+                <option value="Usuario">Usuario</option>
+                <option value="Admin">Administrador</option>
+              </select>
+            </div>
+            <button type="submit" [disabled]="nuevoUsuarioForm.invalid" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
+              Registrar Usuario
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

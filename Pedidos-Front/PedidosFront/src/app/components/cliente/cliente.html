@@ -1,0 +1,36 @@
+<div class="p-4">
+  <div class="text-center mb-4">
+    <h3 class="fw-bold text-primary">Registrar Cliente</h3>
+    <p class="text-muted">Completa los datos para la base comercial</p>
+  </div>
+
+  <form [formGroup]="nuevoClienteForm" (ngSubmit)="onGuardar()">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-bold small">NOMBRE</label>
+        <input type="text" formControlName="nombre" class="form-control bg-light border-0" placeholder="Ej. Juan">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-bold small">APELLIDO</label>
+        <input type="text" formControlName="apellido" class="form-control bg-light border-0" placeholder="Ej. Perez">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold small">CORREO ELECTRÓNICO</label>
+      <input type="email" formControlName="email" class="form-control bg-light border-0" placeholder="juan@ejemplo.com">
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-bold small">TELÉFONO</label>
+      <input type="text" formControlName="telefono" class="form-control bg-light border-0" placeholder="0999999999">
+    </div>
+
+    <div class="d-grid gap-2">
+      <button type="submit" [disabled]="nuevoClienteForm.invalid" class="btn btn-primary py-2 fw-bold shadow-sm">
+        Guardar Cliente
+      </button>
+      <button type="button" class="btn btn-link text-muted btn-sm" data-bs-dismiss="modal">Cancelar</button>
+    </div>
+  </form>
+</div>
